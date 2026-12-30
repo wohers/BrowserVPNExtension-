@@ -1,0 +1,27 @@
+node_modules/
+dist/
+*.zip
+native/bin/
+/before.png
+/stress.png
+/popup-dark.png
+/popup-light.png
+
+# Локальные подписки, ключи и настройки разработчика
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.device
+*.local.*
+/config.json
+/settings.json
+/subscriptions/
+/subscription.*
+/secrets/
+*.log
+.codex/
+.idea/
+.vscode/

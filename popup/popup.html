@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>ProxyFromSubscription</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script defer src="popup.js"></script>
+  </head>
+  <body class="popup">
+    <header>
+      <img src="../icons/icon48.png" alt="" width="28" height="28" /><strong
+        >ProxyFromSubscription</strong
+      >
+      <button id="options" class="link" data-icon="settings">Настройки</button>
+    </header>
+    <section class="subscription" aria-label="Подписка">
+      <div class="load-row">
+        <div class="select">
+          <select aria-label="Формат подписки" id="format">
+            <option value="auto">Авто</option>
+            <option value="xray">Xray URL</option>
+            <option value="url">URL</option>
+            <option value="text">Текст</option>
+          </select>
+        </div>
+        <input
+          id="input"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Ссылка или текст подписки"
+          placeholder="Ссылка или текст"
+        />
+        <button class="accent" id="load">Загрузить</button>
+      </div>
+      <div id="device" hidden>
+        <label><input type="checkbox" id="hwid" /> Передавать HWID</label
+        ><small>Может занять место в лимите устройств</small>
+      </div>
+      <div class="row tools">
+        <button id="native" class="link" data-icon="activity">
+          Проверить Xray
+        </button>
+        <button id="file" class="link" data-icon="file">Импорт JSON</button
+        ><small id="core"></small>
+      </div>
+      <div class="row" id="schedule" hidden>
+        <small id="source"></small
+        ><button id="reload" class="link" data-icon="refresh">Обновить</button>
+      </div>
+    </section>
+    <button
+      id="error"
+      hidden
+      class="message"
+      aria-live="polite"
+      popovertarget="detail"
+    >
+      <span></span>
+    </button>
+    <section class="connection" aria-label="Соединение">
+      <div class="row main">
+        <strong id="status">Прокси выключен</strong>
+        <svg class="route" viewBox="0 0 144 32" aria-hidden="true">
+          <path
+            d="M6 23H42C68 23 66 9 90 9H138"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <circle cx="6" cy="23" r="4" />
+          <circle cx="138" cy="9" r="4" />
+        </svg>
+        <button
+          id="toggle"
+          aria-label="Прокси"
+          role="switch"
+          aria-checked="false"
+        >
+          <i></i>
+        </button>
+      </div>
+      <div class="row meta">
+        <button id="ip" class="link" title="Обновить внешний IP через ipify">
+          <span id="address">Проверить IP</span></button
+        ><small id="privacy"></small>
+      </div>
+    </section>
+    <section class="servers" aria-label="Серверы">
+      <div class="choose">
+        <div class="select">
+          <select id="active" aria-label="Активный сервер"></select>
+        </div>
+        <button
+          id="auto"
+          aria-pressed="false"
+          title="Автоматически выбирать самый быстрый сервер"
+          data-icon="zap"
+        >
+          Автовыбор
+        </button>
+      </div>
+      <div class="row summary">
+        <span id="count"></span
+        ><button class="link" id="check" data-icon="refresh">
+          <span>Проверить все</span>
+        </button>
+      </div>
+      <div id="list" aria-label="Список серверов"></div>
+    </section>
+    <footer>
+      <button class="message" popovertarget="detail" id="info" data-icon="info">
+        <span id="notice"></span>
+      </button>
+    </footer>
+    <div popover id="detail">
+      <div class="row">
+        <strong>Подробности</strong
+        ><button
+          class="link"
+          popovertarget="detail"
+          popovertargetaction="hide"
+          data-icon="close"
+          aria-label="Закрыть"
+        ></button>
+      </div>
+      <div id="details"></div>
+    </div>
+  </body>
+</html>

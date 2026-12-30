@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "version": "1.4.0",
+  "name": "ProxyFromSubscription",
+  "default_locale": "en",
+  "description": "__MSG_description__",
+  "permissions": [
+    "proxy",
+    "nativeMessaging",
+    "storage",
+    "alarms",
+    "notifications",
+    "webRequest",
+    "webRequestAuthProvider",
+    "privacy",
+    "scripting"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background/service-worker.js" },
+  "action": { "default_popup": "popup/popup.html" },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "120",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "proxy-from-subscription",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "lucide": "^1.97.0",
+    "webextension-polyfill": "0.12.0",
+    "yaml": "^2.8.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.1",
+    "fflate": "^0.8.2",
+    "globals": "^16.5.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.8.1"
+  }
+}

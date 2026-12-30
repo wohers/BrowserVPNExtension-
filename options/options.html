@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Настройки ProxyFromSubscription</title>
+    <link rel="stylesheet" href="../popup/popup.css" />
+    <script defer src="options.js"></script>
+  </head>
+  <body class="options">
+    <header>
+      <img width="32" src="../icons/icon48.png" alt="" /><strong
+        >ProxyFromSubscription</strong
+      >
+    </header>
+    <section class="panel">
+      <strong>Импорт серверов Xray</strong>
+      <small
+        >Выберите JSON Xray, текст со ссылками vless:// или Base64. При OFF файл
+        заменит список серверов и запустит проверку через ipify.</small
+      >
+      <input type="file" id="servers" accept=".json,.txt" />
+      <button id="loadServers">Загрузить серверы</button>
+      <output id="result" role="status"></output>
+    </section>
+    <form>
+      <section class="panel">
+        <label
+          >Маршрутизация<select id="mode">
+            <option value="all">Все сайты</option>
+            <option value="allow">Только эти домены через прокси</option>
+            <option value="bypass">Эти домены напрямую</option>
+          </select></label
+        >
+        <label
+          >Домены по одному на строку<textarea
+            id="domains"
+            rows="5"
+            placeholder="example.com&#10;*.example.com"
+          ></textarea>
+        </label>
+        <small
+          >Маска *.example.com охватывает только поддомены. Для проверки IP
+          через прокси включите api.ipify.org в разрешённый список.</small
+        >
+        <label
+          >Обновление подписки по URL в часах<input
+            id="updateHours"
+            type="number"
+            min="0"
+            max="168"
+            required
+        /></label>
+        <small
+          >0 выключает обновление. Пока браузер запущен, список обновляется даже
+          при Proxy OFF. При сбое сохраняется предыдущая подписка.</small
+        >
+        <label
+          >Период проверки при ON в минутах<input
+            id="interval"
+            type="number"
+            min="1"
+            max="1440"
+            required
+        /></label>
+        <label
+          >Максимум записей в подписке<input
+            id="limit"
+            type="number"
+            min="1"
+            max="500"
+            required
+        /></label>
+        <label
+          >При сбое активного прокси<select id="fallback">
+            <option value="switch">Перейти на самый быстрый доступный</option>
+            <option value="notify">Только уведомить</option>
+          </select></label
+        >
+        <label class="inline"
+          ><input type="checkbox" id="rtc" />Блокировать WebRTC при ON</label
+        ><small id="status"></small>
+        <small
+          >Перезагрузите открытые вкладки после переключения. Возможны
+          ограничения видеозвонков, локальный DNS и утечки вне браузера.</small
+        >
+        <button class="accent">Сохранить</button><output role="status"></output>
+      </section>
+    </form>
+    <section>
+      <strong>Настройки JSON</strong
+      ><small
+        >Без подписки и паролей. Импорт вступает в силу после сохранения.</small
+      >
+      <div class="row">
+        <button id="export">Экспорт</button
+        ><input type="file" id="import" accept=".json" />
+      </div>
+    </section>
+  </body>
+</html>
