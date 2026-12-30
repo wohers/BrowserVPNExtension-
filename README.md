@@ -10,6 +10,14 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/wohers/BrowserVPNExtension-/releases/latest/download/ProxyFromSubscription-Setup-x64.exe"><strong>Скачать для Windows x64 с Xray (.exe)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/wohers/BrowserVPNExtension-/releases/latest/download/ProxyFromSubscription-Windows-x64.zip">ZIP</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/wohers/BrowserVPNExtension-/releases/latest">Все файлы и SHA-256</a>
+</p>
+
+<p align="center">
   <a href="#установка">Установка</a> ·
   <a href="#первое-подключение">Первое подключение</a> ·
   <a href="#правила-для-сайтов">Правила для сайтов</a> ·
@@ -33,7 +41,23 @@
 
 ## Установка
 
-### 1. Соберите расширение
+### 1. Установите комплект для Windows x64
+
+[Скачайте установщик](https://github.com/wohers/BrowserVPNExtension-/releases/latest/download/ProxyFromSubscription-Setup-x64.exe), запустите его и подтвердите установку. В комплект входят расширения для трёх браузеров, локальный компонент и Xray-core. Права администратора, Node.js и отдельная установка Xray не требуются.
+
+Установщик зарегистрирует компонент для текущего пользователя Windows и откроет папку `%LOCALAPPDATA%\ProxyFromSubscription\App\dist`. Оставьте её на месте и добавьте расширение в браузер на шаге 2.
+
+> [!NOTE]
+> Установщик не подписан цифровой подписью. Проверить контрольную сумму можно командой `Get-FileHash .\ProxyFromSubscription-Setup-x64.exe -Algorithm SHA256` из папки загрузки. Сравните результат с [SHA256SUMS.txt](https://github.com/wohers/BrowserVPNExtension-/releases/latest/download/SHA256SUMS.txt).
+
+<details>
+<summary><strong>Другие варианты установки — ZIP, только расширение или сборка из исходников</strong></summary>
+
+**Windows x64 без установщика.** Распакуйте [ZIP с Xray](https://github.com/wohers/BrowserVPNExtension-/releases/latest/download/ProxyFromSubscription-Windows-x64.zip) в постоянную папку. В PowerShell из этой папки выполните `.\native\install.ps1`. Затем перейдите к шагу 2.
+
+**Только HTTP(S) и SOCKS.** Скачайте [Chrome / Edge](https://github.com/wohers/BrowserVPNExtension-/releases/latest/download/chrome.zip) или [Firefox](https://github.com/wohers/BrowserVPNExtension-/releases/latest/download/firefox.zip). Распакуйте архив и на шаге 2 выберите папку с `manifest.json` для Chrome или сам файл для Firefox.
+
+**Сборка из исходников**
 
 Понадобятся **Node.js 22+** и **npm**. В корне проекта выполните
 
@@ -42,7 +66,9 @@ npm ci
 npm run build
 ```
 
-Сборка создаст папки `dist/chrome` и `dist/firefox`, а также архивы `chrome.zip` и `firefox.zip`. Если у вас уже есть распакованный комплект **ProxyFromSubscription-Windows-x64.zip**, переходите к следующему шагу.
+Сборка создаст папки `dist/chrome` и `dist/firefox`, а также архивы `chrome.zip` и `firefox.zip`. Для VLESS дополнительно выполните `.\native\build.ps1` и `.\native\install.ps1` в PowerShell на Windows x64.
+
+</details>
 
 ### 2. Загрузите сборку в браузер
 
@@ -54,18 +80,22 @@ npm run build
 
 Firefox удаляет временное дополнение при перезапуске. Для постоянной установки в обычную версию Firefox нужна подпись Mozilla.
 
-### 3. Подключите Xray, если используете VLESS
+Для VLESS откройте расширение и нажмите **Проверить Xray**. Сведения о версии и лицензии ядра есть в [описании локального компонента](native/README.md).
 
-Для **HTTP, HTTPS, SOCKS4 и SOCKS5** этот шаг можно пропустить.
+<details>
+<summary><strong>Обновление и удаление</strong></summary>
 
-В Windows x64 откройте PowerShell в корне проекта. Первая команда скачивает Xray-core и проверяет SHA-256. Вторая регистрирует компонент Native Messaging для текущего пользователя.
+Перед обновлением выключите прокси и остановите проверку серверов. Повторно запустите установщик и перезагрузите расширение на странице управления браузера. Если компонент зарегистрирован из другой папки, сначала снимите регистрацию в прежней папке командой `.\native\install.ps1 -Uninstall`. При смене пути Chrome может создать новый профиль расширения. Сохраните настройки и исходную подписку заранее.
+
+Чтобы удалить комплект, выключите прокси, удалите расширение из браузера и выполните в PowerShell
 
 ```powershell
-.\native\build.ps1
-.\native\install.ps1
+& "$env:LOCALAPPDATA\ProxyFromSubscription\App\native\install.ps1" -Uninstall
 ```
 
-В готовом Windows-комплекте ядро уже есть. Выполните только `.\native\install.ps1`. Перезагрузите расширение и нажмите **Проверить Xray**. Сведения о версии и лицензии ядра есть в [описании локального компонента](native/README.md).
+Затем удалите папку `%LOCALAPPDATA%\ProxyFromSubscription\App`. Файлы идентификаторов устройств, если они создавались, хранятся отдельно в родительской папке.
+
+</details>
 
 ## Первое подключение
 

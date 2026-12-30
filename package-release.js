@@ -30,6 +30,8 @@ for (const name of [
   "README.md",
   ".gitignore",
   "native/Host.cs",
+  "native/Setup.cs",
+  "native/build-setup.ps1",
   "native/build.ps1",
   "native/install.ps1",
   "native/README.md",

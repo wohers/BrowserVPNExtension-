@@ -1,6 +1,8 @@
 node_modules/
 dist/
 *.zip
+/ProxyFromSubscription-Setup-x64.exe
+/SHA256SUMS.txt
 native/bin/
 /before.png
 /stress.png
